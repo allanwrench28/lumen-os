@@ -454,7 +454,7 @@ void RadioVersionPage::build(Window* window)
   // Early F42x/43x silicon: USB may crash the radio (ES0206 2.2.14, #5899)
   if (cpuHasPA12FlashErrata()) {
     version += nl;
-    version += "Early CPU may crash radio";
+    version += "Early CPU rev: USB may crash radio";
     if (firmwareUsesFlashBank2()) version += " (B2)";
   }
 #endif
