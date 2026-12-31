@@ -19,7 +19,7 @@ Lumen OS is a fork of [EdgeTX](https://github.com/EdgeTX/edgetx) for RC radios. 
 | --- | --- |
 | `lumen-os` | Lumen theme and Lumen home screen (this branch) |
 | `lumen` | Lumen theme colors only |
-| `main` | Fork of upsteam EdgeTX development |
+| `main` | Fork of upstream EdgeTX development |
 
 ## Build
 
