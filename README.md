@@ -13,13 +13,9 @@ Lumen OS is a fork of [EdgeTX](https://github.com/EdgeTX/edgetx) for RC radios. 
 - **Stock widget screens** — still available as views 1..n (use PGUP/PGDN or swipe)
 - **Stock menus** — model and radio settings work as in EdgeTX.
 
-## Branches
+## Branch
 
-| Branch | Content |
-| --- | --- |
-| `lumen-os` | Lumen theme and Lumen home screen (this branch) |
-| `lumen` | Lumen theme colors only |
-| `main` | Fork of upstream EdgeTX development |
+`main` is the only branch. It holds the Lumen theme and the Lumen home screen. The older `lumen` and `lumen-os` branches were merged into it and removed.
 
 ## Build
 
