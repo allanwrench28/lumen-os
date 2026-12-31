@@ -140,7 +140,7 @@ void LayoutFactory::loadDefaultLayout()
     //    - ???
     //
     if (!screen) return;
-    viewMain->addMainView(screen, 0);
+    viewMain->addMainView(screen, 1);  // view 0 is the Lumen home
   }
 }
 
@@ -164,8 +164,8 @@ void LayoutFactory::loadCustomScreens()
       break;
     }
 
-    // layout is ok, let's add it
-    viewMain->addMainView(screen, i);
+    // layout is ok, let's add it (view 0 is the Lumen home)
+    viewMain->addMainView(screen, i + 1);
     i++;
   }
 
@@ -206,7 +206,7 @@ WidgetsContainer* LayoutFactory::createCustomScreen(
   screen = create(viewMain, customScreenIndex);
 
   if (!screen) return nullptr;
-  viewMain->addMainView(screen, customScreenIndex);
+  viewMain->addMainView(screen, customScreenIndex + 1);
 
   g_model.setScreenLayoutId(customScreenIndex, getId());
 
