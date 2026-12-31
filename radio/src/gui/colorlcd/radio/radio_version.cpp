@@ -25,6 +25,7 @@
 #include "dialog.h"
 #include "edgetx.h"
 #include "etx_lv_theme.h"
+#include "fonts.h"
 #include "fw_version.h"
 #include "hal/module_port.h"
 #include "options.h"
@@ -336,8 +337,11 @@ class VersionDialog : public BaseDialog
 #endif
 };
 
-const std::string copyright_str = "Copyright (C) " BUILD_YEAR " Lumen OS";
-const std::string edgetx_url = "https://edgetx.org";
+const std::string copyright_str = "(C) " BUILD_YEAR " Lumen OS";
+// Lumen OS repo link. The QR code encodes the full URL. The visible caption is
+// split on two lines in the XS font so it fits the narrow QR column.
+const std::string lumen_url = "https://github.com/allanwrench28/lumen-os";
+const char lumen_url_text[] = "github.com/\nallanwrench28/lumen-os";
 
 RadioVersionPage::RadioVersionPage(const PageDef& pageDef) :
     PageGroupItem(pageDef)
@@ -361,6 +365,11 @@ void RadioVersionPage::build(Window* window)
 
   coord_t qw, qh, iw, ih, ix, iy;
 
+  // Copyright line uses the STD font, the link caption uses the XS font on two
+  // lines. Heights come from the loaded fonts so the text fits every screen.
+  const coord_t stdH = EdgeTxStyles::STD_FONT_HEIGHT;
+  const coord_t linkH = getFontHeight(FONT(XS)) * 2;
+
 #if LANDSCAPE
   qw = QR_SZ + PAD_LARGE * 2;
   qh = window->height();
@@ -370,7 +379,8 @@ void RadioVersionPage::build(Window* window)
   iy = 0;
 #else
   qw = window->width();
-  qh = QR_SZ + EdgeTxStyles::STD_FONT_HEIGHT * 2 + PAD_LARGE + PAD_SMALL;
+  qh = QR_SZ + PAD_SMALL + stdH + PAD_SMALL + linkH + PAD_LARGE +
+       PAD_MEDIUM + PAD_SMALL;
   iw = qw;
   ih = window->height() - qh;
   ix = 0;
@@ -380,13 +390,24 @@ void RadioVersionPage::build(Window* window)
   auto qrBox = new Window(window, {0, 0, qw, qh});
   qrBox->padAll(PAD_ZERO);
 
+  const coord_t qrY = qh - QR_SZ - PAD_MEDIUM;
+
   new StaticText(qrBox, {0, PAD_SMALL, LV_PCT(100), 0}, copyright_str,
                  COLOR_THEME_SECONDARY1_INDEX, CENTERED);
 
-  new StaticText(qrBox, {0, qh - QR_SZ - PAD_MEDIUM - EdgeTxStyles::STD_FONT_HEIGHT, LV_PCT(100), 0},
-                 edgetx_url, COLOR_THEME_SECONDARY1_INDEX, CENTERED);
+#if LANDSCAPE
+  // Center the two-line link caption between the copyright and the QR code
+  const coord_t linkTop = PAD_SMALL + stdH;
+  coord_t linkY = linkTop + (qrY - linkTop - linkH) / 2;
+  if (linkY < linkTop) linkY = linkTop;
+#else
+  const coord_t linkY = PAD_SMALL + stdH + PAD_SMALL;
+#endif
 
-  new QRCode(qrBox, (qw - QR_SZ) / 2, qh - QR_SZ - PAD_MEDIUM, QR_SZ, edgetx_url);
+  new StaticText(qrBox, {0, linkY, LV_PCT(100), 0}, lumen_url_text,
+                 COLOR_THEME_SECONDARY1_INDEX, CENTERED | FONT(XS));
+
+  new QRCode(qrBox, (qw - QR_SZ) / 2, qrY, QR_SZ, lumen_url);
 
   // Version text in its own scrolling area above a fixed button, so the
   // button can't cover the text when it doesn't fit (e.g. PL18 family on
@@ -433,7 +454,7 @@ void RadioVersionPage::build(Window* window)
   // Early F42x/43x silicon: USB may crash the radio (ES0206 2.2.14, #5899)
   if (cpuHasPA12FlashErrata()) {
     version += nl;
-    version += "Early CPU rev: USB may crash radio";
+    version += "Early CPU may crash radio";
     if (firmwareUsesFlashBank2()) version += " (B2)";
   }
 #endif
