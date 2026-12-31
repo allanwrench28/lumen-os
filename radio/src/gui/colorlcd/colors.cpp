@@ -25,21 +25,22 @@
 
 #include <algorithm>
 
+// Lumen fork: charcoal + lime default palette
 const uint16_t defaultColors[] = {
     // Theme
-    RGB(0, 0, 0),        // PRIMARY1
-    RGB(255, 255, 255),  // PRIMARY2
-    RGB(12, 63, 102),    // PRIMARY3
-    RGB(18, 94, 153),    // SECONDARY1
-    RGB(182, 224, 242),  // SECONDARY2
-    RGB(228, 238, 242),  // SECONDARY3
-    RGB(20, 161, 229),   // FOCUS
-    RGB(0, 153, 9),      // EDIT
-    RGB(255, 222, 0),    // ACTIVE
-    RGB(224, 0, 0),      // WARNING
-    RGB(140, 140, 140),  // DISABLED
-    RGB(0, 0, 0),        // Quick Menu Background
-    RGB(255, 255, 255),  // Quick Menu Foreground
+    RGB(241, 243, 234),  // PRIMARY1
+    RGB(29, 31, 27),     // PRIMARY2
+    RGB(110, 117, 101),  // PRIMARY3
+    RGB(185, 192, 172),  // SECONDARY1
+    RGB(42, 45, 38),     // SECONDARY2
+    RGB(21, 22, 19),     // SECONDARY3
+    RGB(200, 242, 60),   // FOCUS
+    RGB(74, 80, 64),     // EDIT
+    RGB(200, 242, 60),   // ACTIVE
+    RGB(255, 107, 107),  // WARNING
+    RGB(124, 130, 117),  // DISABLED
+    RGB(29, 31, 27),     // Quick Menu Background
+    RGB(241, 243, 234),  // Quick Menu Foreground
     RGB(170, 85, 0),     // CUSTOM
     // Fixed
     RGB(0x00, 0x00, 0x00), // BLACK
@@ -66,20 +67,20 @@ const uint16_t defaultColors[] = {
 
 // Needs to be initialised at compile time so widget color options work
 uint16_t lcdColorTable[] = {
-    // Theme
-    RGB(0, 0, 0),        // PRIMARY1
-    RGB(255, 255, 255),  // PRIMARY2
-    RGB(12, 63, 102),    // PRIMARY3
-    RGB(18, 94, 153),    // SECONDARY1
-    RGB(182, 224, 242),  // SECONDARY2
-    RGB(228, 238, 242),  // SECONDARY3
-    RGB(20, 161, 229),   // FOCUS
-    RGB(0, 153, 9),      // EDIT
-    RGB(255, 222, 0),    // ACTIVE
-    RGB(224, 0, 0),      // WARNING
-    RGB(140, 140, 140),  // DISABLED
-    RGB(0, 0, 0),        // Quick Menu Background
-    RGB(255, 255, 255),  // Quick Menu Foreground
+    // Theme (Lumen fork: charcoal + lime)
+    RGB(241, 243, 234),  // PRIMARY1
+    RGB(29, 31, 27),     // PRIMARY2
+    RGB(110, 117, 101),  // PRIMARY3
+    RGB(185, 192, 172),  // SECONDARY1
+    RGB(42, 45, 38),     // SECONDARY2
+    RGB(21, 22, 19),     // SECONDARY3
+    RGB(200, 242, 60),   // FOCUS
+    RGB(74, 80, 64),     // EDIT
+    RGB(200, 242, 60),   // ACTIVE
+    RGB(255, 107, 107),  // WARNING
+    RGB(124, 130, 117),  // DISABLED
+    RGB(29, 31, 27),     // Quick Menu Background
+    RGB(241, 243, 234),  // Quick Menu Foreground
     RGB(170, 85, 0),     // CUSTOM
     // Fixed
     RGB(0x00, 0x00, 0x00), // BLACK
