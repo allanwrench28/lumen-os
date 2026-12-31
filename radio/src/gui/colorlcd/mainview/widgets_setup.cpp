@@ -123,7 +123,7 @@ SetupWidgetsPage::SetupWidgetsPage(uint8_t customScreenIdx) :
     setRect(screen->getRect());
     auto viewMain = ViewMain::instance();
     savedView = viewMain->getCurrentMainView();
-    viewMain->setCurrentMainView(customScreenIdx);
+    viewMain->setCurrentMainView(customScreenIdx + 1);  // view 0 is the Lumen home
     if (!viewMain->hasTopbar()) viewMain->hideTopBarEdgeTxButton();
   }
 

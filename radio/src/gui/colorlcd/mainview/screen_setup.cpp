@@ -293,7 +293,7 @@ void ScreenSetupPage::addScreen()
 
     auto viewMain = ViewMain::instance();
     screen = factory->create(viewMain, newIdx);
-    viewMain->addMainView(screen, newIdx);
+    viewMain->addMainView(screen, newIdx + 1);  // view 0 is the Lumen home
 
     g_model.setScreenLayoutId(newIdx, factory->getId());
     TRACE("Add screen: add screen: LayoutId = %s", g_model.getScreenLayoutId(newIdx));
