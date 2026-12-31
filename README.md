@@ -1,52 +1,43 @@
-[![GitHub release (latest by date)](https://img.shields.io/github/v/release/Edgetx/edgetx)](https://github.com/EdgeTX/edgetx/releases/latest)
-[![GitHub all releases](https://img.shields.io/github/downloads/EdgeTX/edgetx/total)](https://github.com/EdgeTX/edgetx/releases)
-[![GitHub license](https://img.shields.io/github/license/Edgetx/edgetx)](https://github.com/EdgeTX/edgetx/blob/main/LICENSE)
-[![Commit Tests](https://github.com/EdgeTX/edgetx/actions/workflows/build_fw.yml/badge.svg)](https://github.com/EdgeTX/edgetx/actions/workflows/build_fw.yml)
-[![GitHub CodesSpaces ready-to-code](https://img.shields.io/badge/GitHub%20CodesSpaces-ready--to--code-blue?logo=github)](https://codespaces.new/EdgeTX/edgetx)
-[![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-%23FE5196?logo=conventionalcommits&logoColor=white)](https://conventionalcommits.org)
-[![Discord](https://img.shields.io/discord/839849772864503828.svg?label=&logo=discord&logoColor=ffffff&color=7389D8&labelColor=6A7EC2)](https://discord.gg/wF9wUKnZ6H)
-[![Support us on OpenCollective](https://img.shields.io/opencollective/all/edgetx)](https://opencollective.com/edgetx)
-[![MemBrowse](https://membrowse.com/badge.svg)](https://membrowse.com/public/EdgeTX/edgetx)
+# Lumen OS
 
+Lumen OS is a fork of [EdgeTX](https://github.com/EdgeTX/edgetx) for RC radios. It keeps the full EdgeTX feature set and adds a new look: dark charcoal panels, lime accents, and a clean home screen. It is built for the **HelloRadio V12 Max** (320×240 color LCD, keys and roller).
 
-<p align="center">
-<a href="https://raw.githubusercontent.com/EdgeTX/edgetx.github.io/master/docs/assets/logo.png"><img src="https://raw.githubusercontent.com/EdgeTX/edgetx.github.io/master/docs/assets/logo.png" align="center" height="150" width="150" ></a>
+## What is in this branch
 
-# Welcome to EdgeTX!
-**The cutting edge open-source firmware for your R/C radio!**
+- **Lumen theme** — new default colors: charcoal background, dark panels, lime accent, light text. The built-in theme is named "Lumen Default" by "Lumen OS".
+- **Lumen home screen** — a new dashboard shown as view 0:
+  - top bar: model name, TX battery voltage, clock with lime accent
+  - flight timer card: Timer 1 with its start limit and progress bar, plus Timer 2
+  - four telemetry cards: Link quality, RSSI, Battery, Used (found by sensor label; each card shows `--` when it has no data)
+  - footer: flight mode chip and "LUMEN OS" mark
+- **Stock widget screens** — still available as views 1..n (use PGUP/PGDN or swipe)
+- **Stock menus** — model and radio settings work as in EdgeTX.
 
+## Branches
 
-### About EdgeTX
-EdgeTX is the cutting edge of OpenTX. It is the place where innovative ideas and cutting-edge features are developed and field-tested by the enthusiasts of our hobby. EdgeTX is a community project – ideas from the community, developed by the community, and enjoyed by the community! The community will always have a say in what EdgeTX is and what EdgeTX will be in the future. Without community feedback and involvement EdgeTX cannot exist.
+| Branch | Content |
+| --- | --- |
+| `lumen-os` | Lumen theme and Lumen home screen (this branch) |
+| `lumen` | Lumen theme colors only |
+| `main` | Fork of upsteam EdgeTX development |
 
-### Community
-- [Discord](https://discord.gg/wF9wUKnZ6H)   
+## Build
 
-- [Facebook](https://www.facebook.com/groups/edgetx)
+Build with the standard EdgeTX toolchain (ARM GCC 14.2.1, CMake and Ninja). For the HelloRadio V12 Max:
 
-- [Github Discussions](https://github.com/EdgeTX/edgetx/discussions)
-  
-### Navigation Links
+```sh
+cmake -DCMAKE_BUILD_TYPE=Release -DPCB=V12 ..
+cmake --build . --target arm-none-eabi-configure
+cd arm-none-eabi && cmake . && cmake --build . --target firmware-size
+```
 
-- [Community Guidelines](https://github.com/EdgeTX/edgetx.github.io/wiki/Community-Guidlines)
+The firmware file is `firmware.uf2`.
 
-- [Installation Guide](https://manual.edgetx.org/installing-and-updating-edgetx/update-from-opentx-to-edgetx)
+## Status
 
-- [Installation Video](https://www.youtube.com/watch?v=Y9OvW9XCjOs)
+- The V12 firmware builds with these changes.
+- The home screen has not been tested on a real radio yet. Check the layout and behavior on your radio before you rely on it. Back up your models and SD card first.
 
-- [Reporting Issues / Requesting features](https://github.com/EdgeTX/edgetx/issues/new/choose)
+## License and credits
 
-- [Lua Documentation Site](https://luadoc.edgetx.org/)
-  
-- Buddy: [Info](https://github.com/EdgeTX/buddy) - [Downloads](https://github.com/EdgeTX/buddy/releases) 
-
-- SD Card: [Info](https://github.com/EdgeTX/edgetx-sdcard) - [Downloads](https://github.com/EdgeTX/edgetx-sdcard/releases)
-
-- Sound Packs:  [Info](https://github.com/EdgeTX/edgetx-sdcard-sounds) - [Downloads](https://github.com/EdgeTX/edgetx-sdcard-sounds/releases)
-
-- [Developer Documentation](https://edgetx.org/edgetx/latest/) - [Docker Build Environment](https://github.com/EdgeTX/build-edgetx)
-
-
-## Acknowledgements
-Some icon assets provided by [ICONS8](https://icons8.com).</br>
-Lua Documentation site powered with the kind support of [GitBook](https://www.gitbook.com).
+Lumen OS is based on EdgeTX and OpenTX. It uses the same license: GNU General Public License v2. See `LICENSE`. All credit for the core firmware goes to the EdgeTX and OpenTX teams. Upstream: [edgetx.org](https://edgetx.org).
