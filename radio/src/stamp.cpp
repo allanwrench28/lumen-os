@@ -54,7 +54,7 @@
 #endif
 
 #if defined(COLORLCD)
-  const char fw_stamp[]     = "FW" TAB ": edgetx-" FLAVOUR;
+  const char fw_stamp[]     = "FW" TAB ": lumen-os-" FLAVOUR;
   #if defined(VERSION_TAG) // tagged release, possibly mfg build
     const char vers_stamp[] = "VERS" TAB ": " WITH_FACTORY_RELEASE(VERSION_TAG) " \"" CODENAME "\"";
   #elif defined(FACTORY_RELEASE) // mfg build of non-tagged release, show commit hash only
@@ -66,11 +66,11 @@
   const char time_stamp[]   = "TIME" TAB ": " TIME;
 #else // B&W / !COLOR_LCD
   #if defined(VERSION_TAG)
-    const char vers_stamp[] = "FW" TAB ": edgetx-" FLAVOUR "\036VERS" TAB ": " WITH_FACTORY_RELEASE(VERSION_TAG) "\036NAME" ": " CODENAME "\036DATE" TAB ": " DATE " " TIME;
+    const char vers_stamp[] = "FW" TAB ": lumen-os-" FLAVOUR "\036VERS" TAB ": " WITH_FACTORY_RELEASE(VERSION_TAG) "\036NAME" ": " CODENAME "\036DATE" TAB ": " DATE " " TIME;
   #elif defined(FACTORY_RELEASE)
-    const char vers_stamp[] = "FW" TAB ": edgetx-" FLAVOUR "\036VERS" TAB ": Factory (" GIT_STR ")" "\036BUILT BY : EdgeTX" "\036DATE" TAB ": " DATE " " TIME;
+    const char vers_stamp[] = "FW" TAB ": lumen-os-" FLAVOUR "\036VERS" TAB ": Factory (" GIT_STR ")" "\036BUILT BY : Lumen OS" "\036DATE" TAB ": " DATE " " TIME;
   #else
-    const char vers_stamp[] = "FW" TAB ": edgetx-" FLAVOUR "\036VERS" TAB ": " VERSION_PREFIX VERSION VERSION_SUFFIX "\036GIT#" TAB ": " GIT_STR "\036DATE" TAB ": " DATE " " TIME;
+    const char vers_stamp[] = "FW" TAB ": lumen-os-" FLAVOUR "\036VERS" TAB ": " VERSION_PREFIX VERSION VERSION_SUFFIX "\036GIT#" TAB ": " GIT_STR "\036DATE" TAB ": " DATE " " TIME;
   #endif
 #endif
 

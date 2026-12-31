@@ -35,9 +35,9 @@
   #endif
 #else
   #if defined(VERSION_TAG)
-    #define BOOTLOADER_TITLE               " EdgeTX Bootloader - " VERSION_TAG
+    #define BOOTLOADER_TITLE               " Lumen OS Bootloader - " VERSION_TAG
   #else
-    #define BOOTLOADER_TITLE               " EdgeTX Bootloader - " VERSION_PREFIX VERSION VERSION_SUFFIX
+    #define BOOTLOADER_TITLE               " Lumen OS Bootloader - " VERSION_PREFIX VERSION VERSION_SUFFIX
   #endif
 #endif
 

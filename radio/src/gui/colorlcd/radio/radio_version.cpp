@@ -336,7 +336,7 @@ class VersionDialog : public BaseDialog
 #endif
 };
 
-const std::string copyright_str = "Copyright (C) " BUILD_YEAR " EdgeTX";
+const std::string copyright_str = "Copyright (C) " BUILD_YEAR " Lumen OS";
 const std::string edgetx_url = "https://edgetx.org";
 
 RadioVersionPage::RadioVersionPage(const PageDef& pageDef) :

@@ -48,6 +48,17 @@
 #include "view_statistics.h"
 #include "view_text.h"
 
+// Lumen OS name on the About page and quick menu, for all languages
+#if defined(ALL_LANGS) && !defined(BOOT)
+static const char* lumenAboutQmTitle_FN() { return "About\nLumen OS"; }
+static const char* lumenAboutTitle_FN() { return "About Lumen OS"; }
+#define LUMEN_ABOUT_QM_TITLE lumenAboutQmTitle_FN
+#define LUMEN_ABOUT_TITLE lumenAboutTitle_FN
+#else
+#define LUMEN_ABOUT_QM_TITLE "About\nLumen OS"
+#define LUMEN_ABOUT_TITLE "About Lumen OS"
+#endif
+
 const PageDef modelMenuItems[] = {
   { ICON_MODEL_SETUP, STR_DEF(STR_QM_MODEL_SETTINGS), STR_DEF(STR_MAIN_MODEL_SETTINGS), PAGE_CREATE, QM_MODEL_SETUP, [](const PageDef& pageDef) { return new ModelSetupPage(pageDef); }},
 #if defined(FLIGHT_MODES)
@@ -75,7 +86,7 @@ const PageDef radioMenuItems[] = {
   { ICON_RADIO_GLOBAL_FUNCTIONS, STR_DEF(STR_QM_GLOB_FUNC), STR_DEF(STR_MENUSPECIALFUNCS), PAGE_CREATE, QM_RADIO_GF, [](const PageDef& pageDef) { return new GlobalFunctionsPage(pageDef); }, radioGFEnabled},
   { ICON_RADIO_TRAINER, STR_DEF(STR_QM_TRAINER), STR_DEF(STR_MENUTRAINER), PAGE_CREATE, QM_RADIO_TRAINER, [](const PageDef& pageDef) { return new RadioTrainerPage(pageDef); }, radioTrainerEnabled},
   { ICON_RADIO_HARDWARE, STR_DEF(STR_QM_HARDWARE), STR_DEF(STR_HARDWARE), PAGE_CREATE, QM_RADIO_HARDWARE, [](const PageDef& pageDef) { return new RadioHardwarePage(pageDef); }},
-  { ICON_RADIO_VERSION, STR_DEF(STR_QM_ABOUT), STR_DEF(STR_MAIN_MENU_ABOUT_EDGETX), PAGE_CREATE, QM_RADIO_VERSION, [](const PageDef& pageDef) { return new RadioVersionPage(pageDef); }},
+  { ICON_RADIO_VERSION, LUMEN_ABOUT_QM_TITLE, LUMEN_ABOUT_TITLE, PAGE_CREATE, QM_RADIO_VERSION, [](const PageDef& pageDef) { return new RadioVersionPage(pageDef); }},
   { EDGETX_ICONS_COUNT }
 };
 
