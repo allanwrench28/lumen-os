@@ -134,8 +134,11 @@ QMPage RadioData::getKeyShortcut(event_t event)
   QMPage page = QM_NONE;
   int n = getKeyShortcutNum(event);
   if (n >= 0) page = (QMPage)keyShortcuts[n].shortcut;
-  if (page >= QM_UI_SCREEN1 && page <= QM_UI_SCREEN10)
-    page = (QMPage)(QM_UI_SCREEN1 + ViewMain::instance()->getCurrentMainView());
+  if (page >= QM_UI_SCREEN1 && page <= QM_UI_SCREEN10) {
+    int view = ViewMain::instance()->getCurrentMainView();
+    // view 0 is the Lumen home, screen n is at view n + 1
+    page = (QMPage)(QM_UI_SCREEN1 + (view > 0 ? view - 1 : 0));
+  }
   return page;
 }
 

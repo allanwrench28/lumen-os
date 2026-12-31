@@ -26,6 +26,7 @@
 
 class TopBar;
 class HeaderIcon;
+class LumenHome;
 
 class ViewMain : public NavWindow
 {
@@ -80,6 +81,7 @@ class ViewMain : public NavWindow
   bool isVisible = true;
   lv_obj_t* tile_view = nullptr;
   TopBar* topbar = nullptr;
+  LumenHome* lumenHome = nullptr;
   HeaderIcon* headerIcon = nullptr;
   bool widget_select = false;
   tmr10ms_t widgetSelectCancelTime = 0;

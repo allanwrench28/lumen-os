@@ -22,6 +22,7 @@
 #include "view_main.h"
 
 #include "edgetx.h"
+#include "lumen_home.h"
 #include "mainwindow.h"
 #include "model_select.h"
 #include "quick_menu.h"
@@ -102,6 +103,11 @@ ViewMain::ViewMain() :
   lv_obj_add_event_cb(tile_view, tile_view_scroll_begin, LV_EVENT_SCROLL_BEGIN, NULL);
   lv_obj_add_event_cb(tile_view, tile_view_scroll, LV_EVENT_SCROLL, nullptr);
   lv_obj_add_event_cb(tile_view, tile_view_scroll_end, LV_EVENT_SCROLL_END, nullptr);
+
+  // Lumen fork: the Lumen dashboard is always the first main view (view 0)
+  lumenHome = new LumenHome(this);
+  lv_obj_t* lumenTile = lv_tileview_add_tile(tile_view, 0, 0, LV_DIR_RIGHT);
+  lv_obj_set_parent(lumenHome->getLvObj(), lumenTile);
 
   // create last to be on top
   topbar = new TopBar(this);
@@ -294,6 +300,8 @@ void ViewMain::refreshWidgetSelectTimer()
 
 void ViewMain::enableWidgetSelect(bool enable)
 {
+  // Lumen home has no editable widgets
+  if (enable && getCurrentMainView() == 0) return;
   TRACE("enableWidgetSelect(%d)", enable);
   if (widget_select == enable) return;
   widget_select = enable;
@@ -335,6 +343,9 @@ bool ViewMain::onLongPress()
     int view = getCurrentMainView();
     if (customScreens[view]->getWidget(0))
       customScreens[view]->getWidget(0)->setFullscreen(true);
+  } else if (getCurrentMainView() == 0) {
+    // Lumen home has no editable widgets: open the quick menu instead
+    QuickMenu::openQuickMenu();
   } else {
     enableWidgetSelect(true);
   }
@@ -363,6 +374,8 @@ bool ViewMain::isAppMode()
 
 bool ViewMain::isAppMode(unsigned view)
 {
+  if (view == 0) return false;  // Lumen home
+  view -= 1;
   if (view < MAX_CUSTOM_SCREENS && customScreens[view])
     return ((Layout*)customScreens[view])->isAppMode();
   return false;
@@ -375,6 +388,8 @@ bool ViewMain::hasTopbar()
 
 bool ViewMain::hasTopbar(unsigned view)
 {
+  if (view == 0) return false;  // Lumen home draws its own header
+  view -= 1;
   if (view < MAX_CUSTOM_SCREENS)
     return g_model.getScreenLayoutData(view)->options[LAYOUT_OPTION_TOPBAR].value.boolValue;
   return false;
@@ -393,6 +408,7 @@ void ViewMain::hideTopBarEdgeTxButton()
 void ViewMain::_refreshWidgets()
 {
   if (!deleted()) {
+    if (lumenHome && !lumenHome->deleted()) lumenHome->refresh();
     topbar->refreshWidgets(isVisible && hasTopbar());
     for (int i = 0; i < MAX_CUSTOM_SCREENS; i += 1) {
       if (customScreens[i])
