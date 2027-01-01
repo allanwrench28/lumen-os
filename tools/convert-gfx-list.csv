@@ -1,8 +1,8 @@
 file,width,height,hash
 bmp_bootloader_plug_usb,111,59,5bec5fcd5b12b68d
 bmp_bootloader_usb_plugged,52,54,7e61fd5c9debe4c4
-bmp_logo_edgetx_splash,242,227,dc5aa097665214e4
-mask_icon_edgetx,30,30,67536110aadfa181
+bmp_logo_lumen_splash,242,227,ef59be36ca21bb6e
+mask_icon_lumen,30,30,6d1c5cef9979902a
 mask_icon_menu_favs,30,30,01e0c04731fc5cf3
 mask_icon_menu_manage_models,30,30,ae95c2a450ca4c8d
 mask_icon_menu_model_setup,30,30,530c4dbdc369ad33
@@ -50,7 +50,7 @@ mask_inline_inverted,11,16,85956a3eb064a3e6
 mask_inline_locked,11,16,9ff7b2f3ef535f82
 mask_inline_multiply,17,17,0e407e2a2c20482c
 mask_inline_replace,17,17,4b1f18dc3966d9d6
-mask_menu_edgetx,122,25,960aebcdcda81bdc
+mask_menu_lumen,122,25,a185eabc6275d6d6
 mask_ui_bg_topbar_left,45,45,408f59f860dc1d5c
 mask_ui_bg_topbar_right,45,45,3ab8f4a540c1664d
 mask_ui_btn_close,30,30,ab23cbd6d5d312ae
