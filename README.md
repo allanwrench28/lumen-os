@@ -14,7 +14,7 @@ Lumen OS is a fork of [EdgeTX](https://github.com/EdgeTX/edgetx) for RC radios. 
   - flight timer card: Timer 1 with its start limit and progress bar, plus Timer 2
   - four telemetry cards: Link quality, RSSI, Battery, Used (found by sensor label; each card shows `--` when it has no data)
   - footer: flight mode chip and the Lumen OS logo
-- **Lumen OS logo** — shown on the boot splash, main menu button, quick menu and home screen. Source files are in `docs/assets/lumen/`.
+- **Lumen OS logo** — shown on the boot splash, main menu button and quick menu. Source files are in `docs/assets/lumen/`.
 - **Stock widget screens** — still available as views 1..n (use PGUP/PGDN or swipe)
 - **Stock menus** — model and radio settings work as in EdgeTX.
 
