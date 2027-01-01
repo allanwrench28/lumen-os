@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/lumen/lumen-banner.png" alt="Lumen OS" width="640">
+</p>
+
 # Lumen OS
 
 Lumen OS is a fork of [EdgeTX](https://github.com/EdgeTX/edgetx) for RC radios. It keeps the full EdgeTX feature set and adds a new look: dark charcoal panels, lime accents, and a clean home screen. It is built for the **HelloRadio V12 Max** (320×240 color LCD, keys and roller).
@@ -9,7 +13,8 @@ Lumen OS is a fork of [EdgeTX](https://github.com/EdgeTX/edgetx) for RC radios. 
   - top bar: model name, TX battery voltage, clock with lime accent
   - flight timer card: Timer 1 with its start limit and progress bar, plus Timer 2
   - four telemetry cards: Link quality, RSSI, Battery, Used (found by sensor label; each card shows `--` when it has no data)
-  - footer: flight mode chip and "LUMEN OS" mark
+  - footer: flight mode chip and the Lumen OS logo
+- **Lumen OS logo** — shown on the boot splash, main menu button, quick menu and home screen. Source files are in `docs/assets/lumen/`.
 - **Stock widget screens** — still available as views 1..n (use PGUP/PGDN or swipe)
 - **Stock menus** — model and radio settings work as in EdgeTX.
 
